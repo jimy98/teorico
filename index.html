@@ -180,12 +180,18 @@
                 hint: "No satura la ejecución letra por letra."
             },
             {
-                def: "¿Sobre qué etiqueta se debe adjuntar SIEMPRE el evento 'submit'?",
-                ans: "La etiqueta <form>",
-                type: "choice",
-                options: ["El <button type='submit'>", "El último <input>", "La etiqueta <form>", "El body"],
+                def: "Evento (o método) que detecta cuando el usuario entra o selecciona un input, obligando al cursor a situarse parpadeando dentro de él.",
+                ans: "focus",
+                type: "text",
                 category: "Eventos",
-                rationale: "¡Regla de oro! Se escucha en el form, no en el botón, para capturar tanto clics como la tecla Enter."
+                hint: "Se utiliza mucho después de formulario.reset() para facilitar una carga rápida."
+            },
+            {
+                def: "Evento que se dispara al intentar enviar un formulario. Su 'regla de oro' es que SIEMPRE se adjunta a la etiqueta &lt;form&gt; (nunca al botón) y requiere ejecutar event.preventDefault() como primera línea.",
+                ans: "submit",
+                type: "text",
+                category: "Eventos",
+                hint: "Se puede disparar presionando el botón enviar o la tecla Enter."
             },
             {
                 def: "Diferencia exacta entre .preventDefault() y .reset() según el parcial:",
@@ -234,12 +240,12 @@
                 rationale: "Es un atributo de uso interno del Virtual DOM para optimizar la reconciliación. NO crea un atributo id real en el HTML."
             },
             {
-                def: "¿Cómo se enlaza correctamente un <label> con su <input> en React (JSX)?",
-                ans: "Usando htmlFor en el label y id en el input",
+                def: "¿Cómo se enlaza correctamente un &lt;label&gt; con su &lt;input&gt; en React (JSX) y qué gran beneficio de accesibilidad otorga usar el ID?",
+                ans: "Con htmlFor e id, lo que garantiza el foco automático al hacer clic.",
                 type: "choice",
-                options: ["Usando name en ambos", "Usando for en el label y class en el input", "Usando htmlFor en el label y id en el input", "Usando value y onChange"],
+                options: ["Con name y value, para leer los datos rápido.", "Con htmlFor e id, lo que garantiza el foco automático al hacer clic.", "Con for y class, para poder aplicar CSS.", "No hace falta unirlos si están uno al lado del otro."],
                 category: "React",
-                rationale: "En HTML se usa 'for', pero como es palabra reservada en JS, JSX te obliga a escribir 'htmlFor'. El input siempre debe tener el 'id'."
+                rationale: "En JSX es 'htmlFor'. El 'id' en el input es el único atributo que garantiza accesibilidad y permite que el cursor haga foco automático dentro del input al tocar el label."
             },
             {
                 def: "Propiedad especial que representa y transmite los elementos anidados entre las etiquetas de apertura y cierre de un componente.",
@@ -247,6 +253,13 @@
                 type: "text",
                 category: "React",
                 hint: "Se utiliza escribiendo props.________"
+            },
+            {
+                def: "Uso de operadores lógicos de JavaScript (como el ternario o &&) dentro de JSX para decidir qué elementos visuales mostrar según el estado.",
+                ans: "Renderizado condicional",
+                type: "text",
+                category: "React",
+                hint: "Sirve para mostrar u ocultar componentes dinámicamente."
             }
         ];
 
